@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кешірші 🌷</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; overflow: hidden;
+    display: grid; place-items: center;
+    font-family: Arial, sans-serif; color: #fff;
+    background: radial-gradient(circle at top, #49305e, #171329 65%, #090914);
+  }
+  .card {
+    width: min(90%, 430px); padding: 34px 22px; text-align: center;
+    border: 1px solid #ffffff30; border-radius: 28px;
+    background: #ffffff12; backdrop-filter: blur(10px);
+    box-shadow: 0 18px 60px #0006; z-index: 2;
+  }
+  h1 { font-size: clamp(32px, 8vw, 46px); margin: 8px 0 12px; }
+  p { color: #f4e8f7; line-height: 1.6; font-size: 17px; }
+  .flower { font-size: 76px; display: inline-block; animation: bloom 2.2s ease-in-out infinite alternate; }
+  @keyframes bloom { from { transform: scale(.75) rotate(-12deg); } to { transform: scale(1.08) rotate(10deg); } }
+  button {
+    border: 0; border-radius: 999px; padding: 14px 25px; margin-top: 12px;
+    color: #321b38; background: #ffd7ec; font-size: 16px; font-weight: 700;
+    cursor: pointer; box-shadow: 0 6px 22px #ffb4db55;
+  }
+  #reply { min-height: 28px; margin-top: 18px; color: #ffe0f0; font-weight: bold; }
+  .petal { position: absolute; top: -40px; font-size: 22px; opacity: .8; animation: fall linear infinite; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="flower">🌷</div>
+  <h1>Кешірші...</h1>
+  <p>Сені ренжітіп қойсам, шын жүректен кешірім сұраймын.<br>
+  Олай жасағым келмеген еді. Сенің көңілің мен үшін маңызды.</p>
+  <p>Мына гүл — саған деген кішкентай кешірім белгісі. 🌸</p>
+  <button onclick="document.getElementById('reply').textContent='Рақмет, оқығаныңа. ❤️';">Оқыдым</button>
+  <div id="reply"></div>
+</main>
+<script>
+  const symbols = ['🌸','🌷','💮','🌼'];
+  for (let i = 0; i < 24; i++) {
+    const petal = document.createElement('div');
+    petal.className = 'petal';
+    petal.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    petal.style.left = Math.random() * 100 + 'vw';
+    petal.style.animationDuration = (7 + Math.random() * 9) + 's';
+    petal.style.animationDelay = (-Math.random() * 12) + 's';
+    petal.style.fontSize = (14 + Math.random() * 16) + 'px';
+    document.body.appendChild(petal);
+  }
+</script>
+</body>
+</html>
